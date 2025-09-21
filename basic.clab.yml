@@ -1,0 +1,54 @@
+name: foo
+
+topology:
+  defaults:
+    kind: linux
+    image: basic
+    exec: 
+      - service xinetd start
+  nodes:
+    loader:
+      binds:
+        - ./src/loader.py:/root/loader.py
+        - ./src/bot.py:/root/bot.py
+      exec:
+        - bash -c 'NEW_PASSWORD=$(cat /dev/random | head -c 30 | base64) && echo -e "${NEW_PASSWORD}\n${NEW_PASSWORD}" | passwd user'
+    cnc:
+      binds:
+        - ./src/cnc.py:/root/cnc.py
+      exec:
+        - bash -c 'NEW_PASSWORD=$(cat /dev/random | head -c 30 | base64) && echo -e "${NEW_PASSWORD}\n${NEW_PASSWORD}" | passwd user'
+    iot0:
+      binds:
+        - ./src/bot.py:/root/bot.py
+        - ./attack_log:/root/attack_log
+    iot1:
+      binds:
+        - ./attack_log:/root/attack_log
+    iot2:
+      binds:
+        - ./attack_log:/root/attack_log
+    iot3:
+      binds:
+        - ./attack_log:/root/attack_log
+    iot4:
+      binds:
+        - ./attack_log:/root/attack_log
+    iot5:
+      binds:
+        - ./attack_log:/root/attack_log
+    iot6:
+      binds:
+        - ./attack_log:/root/attack_log
+    iot7:
+      binds:
+        - ./attack_log:/root/attack_log
+    iot8:
+      binds:
+        - ./attack_log:/root/attack_log
+    iot9:
+      binds:
+        - ./attack_log:/root/attack_log
+    iot10:
+      binds:
+        - ./attack_log:/root/attack_log

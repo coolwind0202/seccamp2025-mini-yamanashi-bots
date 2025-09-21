@@ -1,0 +1,12 @@
+{
+    "image":"mcr.microsoft.com/devcontainers/universal:2", 
+    "onCreateCommand": "curl -L http://containerlab.dev/setup | sudo bash -s \"all\"",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "srl-labs.vscode-containerlab",
+                "ms-python.python"
+            ]
+        }
+    }
+}
